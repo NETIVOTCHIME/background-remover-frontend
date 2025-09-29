@@ -13,7 +13,7 @@ const resetBtn = document.getElementById('reset-btn');
 
 // --- הגדרות ---
 // !!! חשוב: זוהי כתובת זמנית. נחליף אותה בכתובת האמיתית של השרת שלנו בשלב ד'.
-const BACKEND_API_URL = 'YOUR_BACKEND_API_URL_HERE'; 
+const BACKEND_API_URL = 'https://lotzi-my-awesome-remover.hf.space/api/remove-background'; 
 
 // --- פונקציית הקסם לחיתוך שוליים שקופים ---
 // זו הפונקציה שניתחנו מהתוסף המקורי. היא רצה בדפדפן של המשתמש.
@@ -186,4 +186,5 @@ imageInput.addEventListener('change', handleImageUpload);
 resetBtn.addEventListener('click', () => resetUI());
 
 // --- קריאה ראשונית לאיפוס הממשק ---
+
 resetUI();
