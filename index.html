@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מסיר רקעים חכם</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- הוספת פונט נעים יותר לקריאה בעברית מגוגל פונטס -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>מסיר רקעים חכם</h1>
+            <p>העלה תמונה, והקסם יקרה. הסרת רקע וחיתוך שוליים שקופים - אוטומטית.</p>
+        </header>
+
+        <main>
+            <!-- אזור העלאת התמונה -->
+            <div id="upload-area" class="upload-area">
+                <!-- הקלט האמיתי מוסתר, נשתמש ב-label כדי לעצב כפתור משלנו -->
+                <input type="file" id="image-input" accept="image/png, image/jpeg, image/webp" hidden>
+                <label for="image-input" class="upload-button">
+                    <span>🖼️</span>
+                    בחר תמונה
+                </label>
+                <p class="upload-hint">קבצי PNG, JPG, WEBP נתמכים</p>
+            </div>
+
+            <!-- אזור הטעינה (יופיע בזמן עיבוד) -->
+            <div id="loading-area" class="loading-area" style="display: none;">
+                <div class="spinner"></div>
+                <p>מעבד את התמונה, נא להמתין...</p>
+            </div>
+
+            <!-- אזור הצגת התוצאות (יופיע בסיום) -->
+            <div id="results-area" class="results-area" style="display: none;">
+                <div class="image-box original-image">
+                    <h2>תמונה מקורית</h2>
+                    <img id="original-preview" src="" alt="תמונה מקורית">
+                </div>
+                <div class="image-box processed-image">
+                    <h2>תמונה מעובדת</h2>
+                    <img id="processed-preview" src="" alt="תמונה ללא רקע וחתוכה">
+                    <a href="#" id="download-btn" class="download-button" download="image-without-bg.png">
+                        ⬇️ הורד תמונה
+                    </a>
+                </div>
+            </div>
+
+            <!-- אזור להצגת שגיאות -->
+            <div id="error-area" class="error-area" style="display: none;">
+                <p id="error-message"></p>
+            </div>
+
+            <!-- כפתור להתחלה מחדש -->
+            <button id="reset-btn" class="reset-button" style="display: none;">העלה תמונה אחרת</button>
+        </main>
+    </div>
+
+    <!-- קישור לקובץ הלוגיקה של JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
