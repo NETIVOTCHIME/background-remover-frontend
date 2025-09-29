@@ -188,3 +188,4 @@ resetBtn.addEventListener('click', () => resetUI());
 // --- קריאה ראשונית לאיפוס הממשק ---
 
 resetUI();
+
